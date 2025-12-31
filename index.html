@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPYY NEW YEARR BABEE!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #000, #001122);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container {
+            padding: 50px;
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #fff;
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+        #countdown {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+        .fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #ff5252;
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    <div class="container">
+        <h1>HAPPYY NEW YEARR BABEE!</h1>
+        <p>Pokoknyaa semogaa ditahunn ini kita bisaa jadii lebih baikk lagiii salingg memperbaikii, kitaaa bareng bareng teyuss oteey apapunn rintangannyaaa</p>
+        <div id="countdown">Menghitung mundur ke Tahun Baru...</div>
+        <p>Klik untuk pesan spesial:</p>
+        <button onclick="showMessage()">Buka Pesan</button>
+        <div id="message" style="display: none; margin-top: 20px; font-size: 1.2em;">
+            [Nama Pasangan], aku bersyukur memiliki kamu. Mari buat kenangan indah di tahun baru ini! ❤️
+        </div>
+    </div>
+
+    <script>
+        // Countdown ke 1 Januari 2025
+        const targetDate = new Date('January 1, 2025 00:00:00').getTime();
+        const countdownElement = document.getElementById('countdown');
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownElement.innerHTML = `${days}h ${hours}j ${minutes}m ${seconds}d`;
+            } else {
+                countdownElement.innerHTML = "Selamat Tahun Baru!";
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+
+        // Fungsi untuk pesan spesial
+        function showMessage() {
+            document.getElementById('message').style.display = 'block';
+        }
+
+        // Animasi bintang sederhana
+        function createStars() {
+            const fireworks = document.getElementById('fireworks');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = star.style.height = Math.random() * 3 + 'px';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                fireworks.appendChild(star);
+            }
+        }
+
+        createStars();
+    </script>
+</body>
+</html>
