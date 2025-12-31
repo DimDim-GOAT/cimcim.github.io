@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HAPPYY NEW YEARR BABEE!</title>
+    <title>Selamat Tahun Baru, [Nama Anda] & [Nama Pasangan]!</title>
     <style>
         body {
             font-family: 'Arial', sans-serif;
@@ -13,16 +13,24 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
+            cursor: pointer;
         }
         .container {
             padding: 50px;
             max-width: 800px;
             margin: auto;
+            position: relative;
+            z-index: 1;
         }
         h1 {
             font-size: 3em;
             margin-bottom: 20px;
-            text-shadow: 0 0 10px #fff;
+            text-shadow: 0 0 20px #ff6b6b, 0 0 40px #fff;
+            animation: blink 1s infinite alternate;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            100% { opacity: 0.7; }
         }
         p {
             font-size: 1.5em;
@@ -31,6 +39,16 @@
         #countdown {
             font-size: 2em;
             margin: 20px 0;
+            color: #ffeb3b;
+        }
+        .slideshow {
+            margin: 20px 0;
+        }
+        .slideshow img {
+            width: 300px;
+            height: 200px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #fff;
         }
         .fireworks {
             position: absolute;
@@ -41,15 +59,15 @@
             pointer-events: none;
             z-index: -1;
         }
-        .star {
+        .snow {
             position: absolute;
             background: white;
             border-radius: 50%;
-            animation: twinkle 2s infinite;
+            animation: fall 10s linear infinite;
         }
-        @keyframes twinkle {
-            0%, 100% { opacity: 0; }
-            50% { opacity: 1; }
+        @keyframes fall {
+            0% { top: -10px; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
         }
         button {
             background: #ff6b6b;
@@ -59,19 +77,26 @@
             font-size: 1.2em;
             cursor: pointer;
             border-radius: 5px;
+            transition: 0.3s;
         }
         button:hover {
             background: #ff5252;
+            transform: scale(1.1);
         }
     </style>
 </head>
-<body>
+<body onclick="launchFirework(event)">
+    <audio id="bgMusic" src="fireworks.mp3" loop autoplay></audio>
     <div class="fireworks" id="fireworks"></div>
     <div class="container">
-        <h1>HAPPYY NEW YEARR BABEE!</h1>
-        <p>Pokoknyaa semogaa ditahunn ini kita bisaa jadii lebih baikk lagiii salingg memperbaikii, kitaaa bareng bareng teyuss oteey apapunn rintangannyaaa</p>
+        <h1>Selamat Tahun Baru, [Nama Anda] & [Nama Pasangan]!</h1>
+        <p>Semoga tahun ini penuh cinta, kebahagiaan, dan petualangan bersama. Mari sambut tahun baru dengan hati yang penuh harapan!</p>
         <div id="countdown">Menghitung mundur ke Tahun Baru...</div>
-        <p>Klik untuk pesan spesial:</p>
+        <div class="slideshow">
+            <img src="foto1.jpg" alt="Kenangan kita">
+            <img src="foto2.jpg" alt="Bersama di tahun baru">
+        </div>
+        <p>Klik untuk pesan spesial atau layar untuk kembang api!</p>
         <button onclick="showMessage()">Buka Pesan</button>
         <div id="message" style="display: none; margin-top: 20px; font-size: 1.2em;">
             [Nama Pasangan], aku bersyukur memiliki kamu. Mari buat kenangan indah di tahun baru ini! ❤️
@@ -106,21 +131,48 @@
             document.getElementById('message').style.display = 'block';
         }
 
-        // Animasi bintang sederhana
-        function createStars() {
+        // Animasi salju
+        function createSnow() {
             const fireworks = document.getElementById('fireworks');
-            for (let i = 0; i < 50; i++) {
-                const star = document.createElement('div');
-                star.className = 'star';
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.width = star.style.height = Math.random() * 3 + 'px';
-                star.style.animationDelay = Math.random() * 2 + 's';
-                fireworks.appendChild(star);
+            for (let i = 0; i < 100; i++) {
+                const snow = document.createElement('div');
+                snow.className = 'snow';
+                snow.style.left = Math.random() * 100 + '%';
+                snow.style.width = snow.style.height = Math.random() * 5 + 'px';
+                snow.style.animationDelay = Math.random() * 10 + 's';
+                fireworks.appendChild(snow);
             }
         }
 
-        createStars();
+        createSnow();
+
+        // Kembang api interaktif
+        function launchFirework(event) {
+            const fireworks = document.getElementById('fireworks');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.left = event.clientX + 'px';
+                particle.style.top = event.clientY + 'px';
+                particle.style.width = '5px';
+                particle.style.height = '5px';
+                particle.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                particle.style.borderRadius = '50%';
+                particle.style.animation = `explode 1s ease-out forwards`;
+                fireworks.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // CSS untuk animasi kembang api
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes explode {
+                0% { transform: scale(1); opacity: 1; }
+                100% { transform: scale(10); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
